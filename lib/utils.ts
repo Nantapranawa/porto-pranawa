@@ -1,14 +1,15 @@
 import { type ClassValue, clsx } from "clsx";
+import { twMerge } from "tailwind-merge";
 
 /**
  * Utility function to conditionally join class names.
- * Uses clsx for conditional classes.
+ * Uses clsx for conditional classes and tailwind-merge to resolve conflicts.
  * 
  * @example
  * cn("base-class", isActive && "active-class", className)
  */
 export function cn(...inputs: ClassValue[]): string {
-  return clsx(inputs);
+  return twMerge(clsx(inputs));
 }
 
 /**
